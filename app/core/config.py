@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     debug: bool = True
     api_v1_prefix: str = "/api/v1"
     database_url: str = "sqlite:///./slotcraft.db"
+    secret_key: str = "change-me-in-production-use-at-least-32-random-bytes"
+    jwt_algorithm: str = "HS256"
+    access_token_expire_minutes: int = 60
     cors_origins: list[str] = ["http://localhost:3000", "http://localhost:5173"]
 
     model_config = SettingsConfigDict(
