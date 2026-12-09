@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     environment: Literal["development", "staging", "production", "test"] = "development"
     debug: bool = True
     api_v1_prefix: str = "/api/v1"
+    database_url: str = "sqlite:///./slotcraft.db"
     cors_origins: list[str] = ["http://localhost:3000", "http://localhost:5173"]
 
     model_config = SettingsConfigDict(
