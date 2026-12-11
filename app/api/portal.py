@@ -1,21 +1,24 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
+from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
 from fastapi.responses import HTMLResponse
 
 from app.core.config import Settings, get_settings
 
 router = APIRouter(include_in_schema=False)
 
-FAVICON_DATA_URI = (
-    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E"
-    "%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E"
-    "%3Cstop offset='0%25' stop-color='%236366f1'/%3E"
-    "%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E"
-    "%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E"
-    "%3Ctext x='64' y='82' text-anchor='middle' font-family='monospace' font-weight='700' "
-    "font-size='54' fill='%23ffffff'%3ESC%3C/text%3E%3C/svg%3E"
-)
+FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#g)"/>
+  <text x="64" y="82" text-anchor="middle" font-family="monospace" font-weight="700"
+    font-size="54" fill="#ffffff">SC</text>
+</svg>"""
 
 
 def _render_portal_html(settings: Settings) -> str:
@@ -25,7 +28,7 @@ def _render_portal_html(settings: Settings) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{settings.app_name} — Portal de Desarrolladores</title>
-  <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -365,7 +368,7 @@ def _render_scalar_html(settings: Settings) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{settings.app_name} — Referencia Interactiva de API</title>
-  <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <style>
     body {{ margin: 0; padding: 0; background: #090b10; }}
   </style>
@@ -380,6 +383,33 @@ def _render_scalar_html(settings: Settings) -> str:
 </body>
 </html>
 """
+
+
+@router.get("/favicon.svg")
+def favicon() -> Response:
+    return Response(content=FAVICON_SVG, media_type="image/svg+xml")
+
+
+@router.get("/docs", response_class=HTMLResponse)
+def custom_swagger_ui(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> HTMLResponse:
+    return get_swagger_ui_html(
+        openapi_url="/openapi.json",
+        title=f"{settings.app_name} — Swagger UI",
+        swagger_favicon_url="/favicon.svg",
+    )
+
+
+@router.get("/redoc", response_class=HTMLResponse)
+def custom_redoc_ui(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> HTMLResponse:
+    return get_redoc_html(
+        openapi_url="/openapi.json",
+        title=f"{settings.app_name} — ReDoc",
+        redoc_favicon_url="/favicon.svg",
+    )
 
 
 @router.get("/", response_class=HTMLResponse)

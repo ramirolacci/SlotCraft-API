@@ -42,8 +42,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "Incluye servicios, reglas de disponibilidad semanal, cálculo dinámico de slots en UTC "
             "y reservas protegidas contra doble turno bajo concurrencia."
         ),
-        docs_url="/docs",
-        redoc_url="/redoc",
+        docs_url=None,
+        redoc_url=None,
         openapi_url="/openapi.json",
         lifespan=lifespan,
     )

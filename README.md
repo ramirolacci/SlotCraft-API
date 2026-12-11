@@ -29,15 +29,15 @@ Diseñada para impulsar negocios con agenda de turnos (barberías, consultorios,
 ### Documentación OpenAPI 3.1 — Endpoints principales
 | Estado, Autenticación y Negocios | Servicios, Disponibilidad y Turnos |
 | :---: | :---: |
-| ![Estado, Autenticación y Negocios](Screenshots/Screenshot_5.png) | ![Servicios, Disponibilidad y Turnos](Screenshots/Screenshot_6.png) |
+| ![Estado, Autenticación y Negocios](screenshots/Screenshot_5.png) | ![Servicios, Disponibilidad y Turnos](screenshots/Screenshot_6.png) |
 
 ### Autenticación OAuth2 / JWT integrada
-![Modal OAuth2 Authorize en Swagger UI](Screenshots/Screenshot_9.png)
+![Modal OAuth2 Authorize en Swagger UI](screenshots/Screenshot_9.png)
 
 ### Esquemas Tipados (Pydantic v2 / OpenAPI 3.1)
 | Modelos de Turnos, Disponibilidad y Negocios | Modelos de Servicios, Tokens y Usuarios |
 | :---: | :---: |
-| ![Schemas Parte 1](Screenshots/Screenshot_7.png) | ![Schemas Parte 2](Screenshots/Screenshot_8.png) |
+| ![Schemas Parte 1](screenshots/Screenshot_7.png) | ![Schemas Parte 2](screenshots/Screenshot_8.png) |
 
 ---
 
