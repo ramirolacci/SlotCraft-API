@@ -20,6 +20,7 @@ def get_test_settings() -> Settings:
         environment="test",
         debug=False,
         database_url="sqlite:///:memory:",
+        rate_limit_enabled=False,
     )
 
 

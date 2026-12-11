@@ -2,13 +2,15 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, Request, status
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 
 from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
+from app.core.exceptions import register_exception_handlers
 from app.core.logging import setup_logging
+from app.core.middleware import RateLimitMiddleware, RequestContextMiddleware
+from app.core.rate_limit import SlidingWindowRateLimiter
 
 logger = logging.getLogger(__name__)
 
@@ -46,6 +48,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.state.settings = resolved_settings
 
+    # Middleware execution order: last added runs outermost.
     app.add_middleware(
         CORSMiddleware,
         allow_origins=resolved_settings.cors_origins,
@@ -54,19 +57,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_headers=["*"],
     )
 
-    @app.exception_handler(Exception)
-    async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
-        logger.exception("Unhandled error on %s %s", request.method, request.url.path)
-        return JSONResponse(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            content={
-                "error": {
-                    "code": "INTERNAL_SERVER_ERROR",
-                    "message": "An unexpected internal error occurred.",
-                }
-            },
+    if resolved_settings.rate_limit_enabled:
+        limiter = SlidingWindowRateLimiter(
+            max_requests=resolved_settings.rate_limit_requests,
+            window_seconds=resolved_settings.rate_limit_window_seconds,
+        )
+        app.add_middleware(
+            RateLimitMiddleware,
+            limiter=limiter,
+            exempt_prefixes=(f"{resolved_settings.api_v1_prefix}/health",),
         )
 
+    app.add_middleware(RequestContextMiddleware)
+
+    register_exception_handlers(app)
     app.include_router(api_router, prefix=resolved_settings.api_v1_prefix)
 
     return app
