@@ -5,6 +5,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api import portal
 from app.api.v1.router import api_router
 from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
@@ -37,9 +38,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         title=resolved_settings.app_name,
         version=resolved_settings.app_version,
         description=(
-            "Multi-business booking and scheduling REST API. "
-            "Supports business services, availability rules, UTC-safe slot calculation, "
-            "and concurrency-safe appointment booking."
+            "API REST multi-negocio para gestión de turnos y reservas. "
+            "Incluye servicios, reglas de disponibilidad semanal, cálculo dinámico de slots en UTC "
+            "y reservas protegidas contra doble turno bajo concurrencia."
         ),
         docs_url="/docs",
         redoc_url="/redoc",
@@ -71,6 +72,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(RequestContextMiddleware)
 
     register_exception_handlers(app)
+    app.include_router(portal.router)
     app.include_router(api_router, prefix=resolved_settings.api_v1_prefix)
 
     return app

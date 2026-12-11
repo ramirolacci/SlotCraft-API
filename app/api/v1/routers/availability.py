@@ -17,7 +17,7 @@ from app.schemas.availability import (
 )
 from app.services import availability_service
 
-router = APIRouter(prefix="/businesses", tags=["Availability & Slots"])
+router = APIRouter(prefix="/businesses", tags=["Disponibilidad y Horarios"])
 
 OwnerOrAdmin = Annotated[User, Depends(require_roles(UserRole.OWNER, UserRole.ADMIN))]
 
@@ -26,7 +26,7 @@ OwnerOrAdmin = Annotated[User, Depends(require_roles(UserRole.OWNER, UserRole.AD
     "/{business_id}/availability",
     response_model=AvailabilityRuleResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Add a weekly availability window",
+    summary="Agregar ventana de disponibilidad semanal",
 )
 def create_availability_rule(
     business_id: uuid.UUID,
@@ -45,7 +45,7 @@ def create_availability_rule(
 @router.get(
     "/{business_id}/availability",
     response_model=list[AvailabilityRuleResponse],
-    summary="List weekly availability windows",
+    summary="Listar ventanas de disponibilidad semanal",
 )
 def list_availability_rules(
     business_id: uuid.UUID,
@@ -57,7 +57,7 @@ def list_availability_rules(
 @router.delete(
     "/{business_id}/availability/{rule_id}",
     status_code=status.HTTP_204_NO_CONTENT,
-    summary="Delete an availability window",
+    summary="Eliminar ventana de disponibilidad",
 )
 def delete_availability_rule(
     business_id: uuid.UUID,
@@ -77,10 +77,10 @@ def delete_availability_rule(
 @router.get(
     "/{business_id}/slots",
     response_model=AvailableSlotsResponse,
-    summary="Get available booking slots",
+    summary="Consultar horarios disponibles (slots)",
     description=(
-        "Calculates open time slots for a specific service and date in the business's "
-        "local timezone, returning both UTC and local timestamps."
+        "Calcula dinámicamente los turnos disponibles para un servicio y fecha en la zona "
+        "horaria del negocio, devolviendo horarios en UTC y en hora local."
     ),
 )
 def get_available_slots(

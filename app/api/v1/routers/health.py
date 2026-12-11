@@ -10,16 +10,16 @@ from app.core.config import Settings, get_settings
 from app.db.session import get_db
 from app.schemas.health import HealthResponse
 
-router = APIRouter(prefix="/health", tags=["Health"])
+router = APIRouter(prefix="/health", tags=["Estado"])
 
 
 @router.get(
     "",
     response_model=HealthResponse,
-    summary="Health check",
+    summary="Verificar estado del servicio",
     description=(
-        "Returns service health, database connectivity, active environment, "
-        "version, and current UTC timestamp."
+        "Devuelve el estado operativo de la API, conectividad con la base de datos, "
+        "entorno activo, versión y marca de tiempo actual en UTC."
     ),
 )
 def health_check(

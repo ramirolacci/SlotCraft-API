@@ -17,7 +17,7 @@ from app.schemas.auth import (
 )
 from app.services.auth_service import authenticate_user, register_user
 
-router = APIRouter(prefix="/auth", tags=["Auth"])
+router = APIRouter(prefix="/auth", tags=["Autenticación"])
 
 
 def _build_token_response(user: User, settings: Settings) -> TokenResponse:
@@ -37,8 +37,8 @@ def _build_token_response(user: User, settings: Settings) -> TokenResponse:
     "/register",
     response_model=UserResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Register a new user",
-    description="Create a new 'client' or 'owner' account with Argon2id password hashing.",
+    summary="Registrar un nuevo usuario",
+    description="Crea una cuenta 'client' u 'owner' con contraseña hasheada mediante Argon2id.",
 )
 def register(
     payload: UserRegisterRequest,
@@ -50,8 +50,8 @@ def register(
 @router.post(
     "/login",
     response_model=TokenResponse,
-    summary="Login with JSON credentials",
-    description="Authenticate with email and password and receive a Bearer JWT access token.",
+    summary="Iniciar sesión (JSON)",
+    description="Autentica con email y contraseña y devuelve un token JWT Bearer.",
 )
 def login(
     payload: UserLoginRequest,
@@ -65,8 +65,8 @@ def login(
 @router.post(
     "/token",
     response_model=TokenResponse,
-    summary="OAuth2 token endpoint (Swagger UI)",
-    description="Form-encoded OAuth2 password flow used by Swagger UI's Authorize button.",
+    summary="Obtener token OAuth2 (Swagger / Scalar)",
+    description="Flujo OAuth2 form-encoded utilizado por el botón Authorize de la documentación.",
 )
 def login_oauth2_form(
     form_data: Annotated[OAuth2PasswordRequestForm, Depends()],
@@ -80,8 +80,8 @@ def login_oauth2_form(
 @router.get(
     "/me",
     response_model=UserResponse,
-    summary="Get current authenticated user",
-    description="Returns the profile of the currently authenticated user.",
+    summary="Obtener perfil del usuario autenticado",
+    description="Devuelve los datos del usuario asociado al token JWT actual.",
 )
 def read_current_user(
     current_user: Annotated[User, Depends(get_current_user)],

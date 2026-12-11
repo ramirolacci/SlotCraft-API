@@ -93,6 +93,8 @@ python scripts/seed_demo.py
 uvicorn app.main:app --reload
 ```
 
+- **Developer Portal:** `http://127.0.0.1:8000/`
+- **Scalar API Reference (Modern UI):** `http://127.0.0.1:8000/reference`
 - **Swagger UI:** `http://127.0.0.1:8000/docs`
 - **ReDoc:** `http://127.0.0.1:8000/redoc`
 

@@ -20,7 +20,7 @@ from app.schemas.business import (
 )
 from app.services import business_service
 
-router = APIRouter(prefix="/businesses", tags=["Businesses & Services"])
+router = APIRouter(prefix="/businesses", tags=["Negocios y Servicios"])
 
 OwnerOrAdmin = Annotated[User, Depends(require_roles(UserRole.OWNER, UserRole.ADMIN))]
 
@@ -29,7 +29,7 @@ OwnerOrAdmin = Annotated[User, Depends(require_roles(UserRole.OWNER, UserRole.AD
     "",
     response_model=BusinessResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Create a business",
+    summary="Crear un negocio",
 )
 def create_business(
     payload: BusinessCreateRequest,
@@ -42,7 +42,7 @@ def create_business(
 @router.get(
     "",
     response_model=list[BusinessResponse],
-    summary="List active businesses",
+    summary="Listar negocios activos",
 )
 def list_businesses(
     db: Annotated[Session, Depends(get_db)],
@@ -56,7 +56,7 @@ def list_businesses(
 @router.get(
     "/{business_id}",
     response_model=BusinessResponse,
-    summary="Get business by ID",
+    summary="Obtener negocio por ID",
 )
 def get_business(
     business_id: uuid.UUID,
@@ -68,7 +68,7 @@ def get_business(
 @router.patch(
     "/{business_id}",
     response_model=BusinessResponse,
-    summary="Update a business",
+    summary="Actualizar un negocio",
 )
 def update_business(
     business_id: uuid.UUID,
@@ -88,7 +88,7 @@ def update_business(
     "/{business_id}/services",
     response_model=ServiceResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Create a service for a business",
+    summary="Crear un servicio para un negocio",
 )
 def create_service(
     business_id: uuid.UUID,
@@ -107,7 +107,7 @@ def create_service(
 @router.get(
     "/{business_id}/services",
     response_model=list[ServiceResponse],
-    summary="List services for a business",
+    summary="Listar servicios de un negocio",
 )
 def list_services(
     business_id: uuid.UUID,
@@ -124,7 +124,7 @@ def list_services(
 @router.patch(
     "/{business_id}/services/{service_id}",
     response_model=ServiceResponse,
-    summary="Update a service",
+    summary="Actualizar un servicio",
 )
 def update_service(
     business_id: uuid.UUID,

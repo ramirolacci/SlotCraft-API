@@ -17,7 +17,7 @@ from app.schemas.appointment import (
 )
 from app.services import appointment_service
 
-router = APIRouter(tags=["Appointments"])
+router = APIRouter(tags=["Turnos"])
 
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
@@ -26,10 +26,10 @@ CurrentUser = Annotated[User, Depends(get_current_user)]
     "/businesses/{business_id}/appointments",
     response_model=AppointmentResponse,
     status_code=status.HTTP_201_CREATED,
-    summary="Book an appointment",
+    summary="Reservar un turno",
     description=(
-        "Books a concurrency-safe appointment in UTC after verifying business availability "
-        "and preventing overlapping bookings."
+        "Reserva un turno en UTC verificando disponibilidad semanal y bloqueando "
+        "solapamientos bajo concurrencia."
     ),
 )
 def create_appointment(
@@ -49,8 +49,10 @@ def create_appointment(
 @router.get(
     "/appointments",
     response_model=list[AppointmentResponse],
-    summary="List appointments",
-    description="Clients see their own bookings; owners see bookings for their businesses.",
+    summary="Listar turnos",
+    description=(
+        "Los clientes ven sus propias reservas; los dueños ven los turnos de sus negocios."
+    ),
 )
 def list_appointments(
     current_user: CurrentUser,
@@ -73,7 +75,7 @@ def list_appointments(
 @router.get(
     "/appointments/{appointment_id}",
     response_model=AppointmentResponse,
-    summary="Get appointment by ID",
+    summary="Obtener turno por ID",
 )
 def get_appointment(
     appointment_id: uuid.UUID,
@@ -90,7 +92,7 @@ def get_appointment(
 @router.post(
     "/appointments/{appointment_id}/cancel",
     response_model=AppointmentResponse,
-    summary="Cancel an appointment",
+    summary="Cancelar un turno",
 )
 def cancel_appointment(
     appointment_id: uuid.UUID,
@@ -109,7 +111,7 @@ def cancel_appointment(
 @router.post(
     "/appointments/{appointment_id}/reschedule",
     response_model=AppointmentResponse,
-    summary="Reschedule an appointment",
+    summary="Reprogramar un turno",
 )
 def reschedule_appointment(
     appointment_id: uuid.UUID,
