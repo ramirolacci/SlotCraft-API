@@ -31,3 +31,5 @@ services:
         value: "60"
       - key: CORS_ORIGINS
         value: '["*"]'
+      - key: SEED_DEMO_DATA
+        value: "true"

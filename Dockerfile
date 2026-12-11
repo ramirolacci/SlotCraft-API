@@ -24,4 +24,4 @@ USER appuser
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "alembic upgrade head && if [ \"$SEED_DEMO_DATA\" = \"true\" ]; then python scripts/seed_demo.py; fi && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

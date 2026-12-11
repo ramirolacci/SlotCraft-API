@@ -7,6 +7,16 @@ from app.core.config import Settings, get_settings
 
 router = APIRouter(include_in_schema=False)
 
+FAVICON_DATA_URI = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E"
+    "%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E"
+    "%3Cstop offset='0%25' stop-color='%236366f1'/%3E"
+    "%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E"
+    "%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E"
+    "%3Ctext x='64' y='82' text-anchor='middle' font-family='monospace' font-weight='700' "
+    "font-size='54' fill='%23ffffff'%3ESC%3C/text%3E%3C/svg%3E"
+)
+
 
 def _render_portal_html(settings: Settings) -> str:
     return f"""<!DOCTYPE html>
@@ -15,6 +25,7 @@ def _render_portal_html(settings: Settings) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{settings.app_name} — Portal de Desarrolladores</title>
+  <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -354,6 +365,7 @@ def _render_scalar_html(settings: Settings) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{settings.app_name} — Referencia Interactiva de API</title>
+  <link rel="icon" type="image/svg+xml" href="{FAVICON_DATA_URI}" />
   <style>
     body {{ margin: 0; padding: 0; background: #090b10; }}
   </style>
