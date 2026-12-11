@@ -12,7 +12,7 @@ from app.core.rate_limit import SlidingWindowRateLimiter
 logger = logging.getLogger("slotcraft.http")
 
 RATE_LIMIT_EXEMPT_PATHS = frozenset(
-    {"/", "/reference", "/docs", "/redoc", "/openapi.json", "/favicon.svg"}
+    {"/", "/reference", "/docs", "/redoc", "/openapi.json", "/favicon.jpg", "/favicon.ico"}
 )
 
 

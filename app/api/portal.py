@@ -1,24 +1,15 @@
+from pathlib import Path
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends
 from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 
 from app.core.config import Settings, get_settings
 
 router = APIRouter(include_in_schema=False)
 
-FAVICON_SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#6366f1"/>
-      <stop offset="100%" stop-color="#10b981"/>
-    </linearGradient>
-  </defs>
-  <rect width="128" height="128" rx="28" fill="url(#g)"/>
-  <text x="64" y="82" text-anchor="middle" font-family="monospace" font-weight="700"
-    font-size="54" fill="#ffffff">SC</text>
-</svg>"""
+ICON_PATH = Path(__file__).resolve().parent.parent / "static" / "icon.jpg"
 
 
 def _render_portal_html(settings: Settings) -> str:
@@ -28,7 +19,7 @@ def _render_portal_html(settings: Settings) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{settings.app_name} — Portal de Desarrolladores</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -82,17 +73,12 @@ def _render_portal_html(settings: Settings) -> str:
       gap: 12px;
     }}
     .logo {{
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      background: linear-gradient(135deg, #6366f1, #10b981);
-      display: grid;
-      place-items: center;
-      font-family: "JetBrains Mono", monospace;
-      font-weight: 700;
-      font-size: 15px;
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
     }}
     .brand-name {{
       font-size: 18px;
@@ -254,7 +240,7 @@ def _render_portal_html(settings: Settings) -> str:
   <div class="container">
     <header>
       <div class="brand">
-        <div class="logo">SC</div>
+        <img class="logo" src="/favicon.jpg" alt="{settings.app_name}" />
         <span class="brand-name">{settings.app_name}</span>
         <span class="version-pill">v{settings.app_version}</span>
       </div>
@@ -368,7 +354,7 @@ def _render_scalar_html(settings: Settings) -> str:
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{settings.app_name} — Referencia Interactiva de API</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
   <style>
     body {{ margin: 0; padding: 0; background: #090b10; }}
   </style>
@@ -385,9 +371,14 @@ def _render_scalar_html(settings: Settings) -> str:
 """
 
 
-@router.get("/favicon.svg")
-def favicon() -> Response:
-    return Response(content=FAVICON_SVG, media_type="image/svg+xml")
+@router.get("/favicon.jpg")
+@router.get("/favicon.ico")
+def favicon() -> FileResponse:
+    return FileResponse(
+        path=ICON_PATH,
+        media_type="image/jpeg",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @router.get("/docs", response_class=HTMLResponse)
@@ -397,7 +388,7 @@ def custom_swagger_ui(
     return get_swagger_ui_html(
         openapi_url="/openapi.json",
         title=f"{settings.app_name} — Swagger UI",
-        swagger_favicon_url="/favicon.svg",
+        swagger_favicon_url="/favicon.jpg",
     )
 
 
@@ -408,7 +399,7 @@ def custom_redoc_ui(
     return get_redoc_html(
         openapi_url="/openapi.json",
         title=f"{settings.app_name} — ReDoc",
-        redoc_favicon_url="/favicon.svg",
+        redoc_favicon_url="/favicon.jpg",
     )
 
 

@@ -35,3 +35,7 @@ def test_developer_portal_and_scalar_reference(client: TestClient) -> None:
     assert "text/html" in scalar_resp.headers["content-type"]
     assert "@scalar/api-reference" in scalar_resp.text
     assert "/openapi.json" in scalar_resp.text
+
+    favicon_resp = client.get("/favicon.jpg")
+    assert favicon_resp.status_code == 200
+    assert "image/jpeg" in favicon_resp.headers["content-type"]
